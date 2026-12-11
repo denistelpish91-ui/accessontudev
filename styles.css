@@ -1,17 +1,29 @@
 /* Atkinson Hyperlegible Next — шрифт Braille Institute для слабозорих.
-   Inter — запасний шрифт: гарантує кирилицю, якщо в Atkinson її немає. */
+   Inter — запасний шрифт: гарантує кирилицю, якщо в Atkinson її немає.
+   УВАГА: Moodle склеює styles.css плагінів в один файл, де @import уже
+   не на початку, тому браузер його може ігнорувати. Перевірте у вкладці
+   Network. Надійніше — віддати woff2 з плагіна через @font-face. */
 @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Inter:wght@400;600&display=swap');
 
 /* ============================================================
-   ТОКЕНИ ДИЗАЙНУ — золотий перетин φ = 1.618
-   Відступи: числа Фібоначчі 5 · 8 · 13 · 21 · 34 · 55
-   Шрифт: 16px → 26px (16 × φ); інтервал рядків 1.618
-   Кнопки: 71 × 44 (44 × φ), відкривашка: padding 13 × 21
+   ПРИНЦИП
+   Плагін НЕ перефарбовує сторінку Moodle: тема Academi (пресет
+   ontu-dark.scss) уже темна. Тут лише:
+     1) розкладка власної панелі (кнопки, select, чекбокси беруть
+        вигляд від класів теми: .btn, .custom-select, .form-check);
+     2) модифікатори сторінки: шрифт, інтервали, вузька колонка,
+        без анімацій, лінійка, підсвітка читання;
+     3) єдиний режим, що перефарбовує сторінку, — висока контрастність.
+
+   Кольори беруться з токенів --ontu-* (визначені в Custom CSS теми,
+   файл ontu-academi-custom.css). Другий аргумент var() — запасне
+   значення, щоб плагін працював і без них.
    ============================================================ */
 :root {
     --ao-font: 'Atkinson Hyperlegible Next', 'Inter', Verdana, sans-serif;
     --ao-font-dyslexic: 'Atkinson Hyperlegible', 'Inter', sans-serif;
 
+    /* Відступи: числа Фібоначчі 5 · 8 · 13 · 21 · 34 */
     --ao-s1: 5px;
     --ao-s2: 8px;
     --ao-s3: 13px;
@@ -22,78 +34,18 @@
     --ao-fs-title: 26px;
     --ao-lh: 1.618;
 
-    --ao-h: 44px;
-    --ao-w: 71px;
-    --ao-bw: 1px;
+    --ao-h: 44px;   /* мінімальна цільова зона дотику */
+    --ao-w: 71px;   /* 44 × φ */
 
-    /* світла тема */
-    --ao-bg: #ffffff;
-    --ao-fg: #0a0f16;
-    --ao-head: #0a0f16;
-    --ao-line: #b4bfcc;
-    --ao-btn: #eef2f7;
-    --ao-btn-fg: #0a0f16;
-    --ao-btn-hover: #dce4ee;
-    --ao-btn-hover-fg: #0a0f16;
-    --ao-select-bg: #eef2f7;
-    --ao-select-fg: #0a0f16;
-    --ao-primary-bg: #17407f;
-    --ao-primary-fg: #ffffff;
-    --ao-primary-hover: #0f2f61;
-    --ao-read-bg: #fff1a8;
-    --ao-read-fg: #0a0f16;
-    --ao-dim: rgba(0, 0, 0, 0.4);
-    --ao-accent: #17407f;
-    --ao-open-bg: #17407f;
-    --ao-open-fg: #ffffff;
-    --ao-open-line: transparent;
-}
-
-body.accessontu-dark {
-    --ao-bg: #101214;
-    --ao-fg: #ffffff;
-    --ao-head: #ffffff;
-    --ao-line: #6b747d;
-    --ao-btn: #1f2429;
-    --ao-btn-fg: #ffffff;
-    --ao-btn-hover: #323a41;
-    --ao-btn-hover-fg: #ffffff;
-    --ao-select-bg: #1f2429;
-    --ao-select-fg: #ffffff;
-    --ao-primary-bg: #a9c8ff;
-    --ao-primary-fg: #0a0f16;
-    --ao-primary-hover: #ffffff;
+    /* Кольори — від теми */
+    --ao-bg: var(--ontu-surface, #1d2125);
+    --ao-fg: var(--ontu-text, #e6e8ea);
+    --ao-head: var(--ontu-gold, #D6A03F);
+    --ao-line: var(--ontu-border, #3a4148);
+    --ao-accent: var(--ontu-link, #5BA867);
     --ao-read-bg: #4a4300;
     --ao-read-fg: #ffffff;
     --ao-dim: rgba(0, 0, 0, 0.6);
-    --ao-accent: #a9c8ff;
-    --ao-open-bg: #398443;
-    --ao-open-fg: #ffffff;
-    --ao-open-line: transparent;
-}
-
-body.accessontu-contrast {
-    --ao-bg: #000000;
-    --ao-fg: #ffffff;
-    --ao-head: #ffff00;
-    --ao-line: #ffff00;
-    --ao-btn: #000000;
-    --ao-btn-fg: #ffff00;
-    --ao-btn-hover: #ffff00;
-    --ao-btn-hover-fg: #000000;
-    --ao-select-bg: #ffff00;
-    --ao-select-fg: #000000;
-    --ao-primary-bg: #ffff00;
-    --ao-primary-fg: #000000;
-    --ao-primary-hover: #ffffff;
-    --ao-read-bg: #ffff00;
-    --ao-read-fg: #000000;
-    --ao-dim: rgba(0, 0, 0, 0.75);
-    --ao-accent: #ffff00;
-    --ao-open-bg: #000000;
-    --ao-open-fg: #ffff00;
-    --ao-open-line: #ffff00;
-    --ao-bw: 2px;
 }
 
 /* ============================================================
@@ -107,7 +59,6 @@ body.accessontu-dyslexic :is(
     font-family: var(--ao-font-dyslexic);
 }
 
-/* Новий шрифт у списку вибору: Atkinson Hyperlegible Next */
 body.accessontu-legible :is(
     p, h1, h2, h3, h4, h5, h6, li, a, label, td, th,
     input, textarea, select, .btn, .nav-link, .activityname, .coursename
@@ -116,580 +67,30 @@ body.accessontu-legible :is(
 }
 
 /* ============================================================
-   НАЛАШТУВАННЯ ТЕКСТУ
+   ІНТЕРВАЛИ ТА ДОПОМОГА ПРИ ЧИТАННІ
+   (розмір тексту задає JS через font-size на <html>)
    ============================================================ */
-body.accessontu-large-text {
-    font-size: var(--accessontu-font-size, 120%) !important;
-}
-
 body.accessontu-spacing {
     line-height: var(--accessontu-line-spacing, 1.5) !important;
     letter-spacing: var(--accessontu-letter-spacing, 0px) !important;
 }
 
-/* ============================================================
-   ТЕМНА ТЕМА (сторінка)
-   ============================================================ */
-body.accessontu-dark {
-    background: #15181b !important;
-    color: #ffffff !important;
-}
-
-body.accessontu-dark #page-wrapper,
-body.accessontu-dark #page,
-body.accessontu-dark #page-content,
-body.accessontu-dark #region-main-box,
-body.accessontu-dark #region-main,
-body.accessontu-dark #topofscroll,
-body.accessontu-dark .main-inner,
-body.accessontu-dark .container-fluid,
-body.accessontu-dark .drawer-content,
-body.accessontu-dark .content,
-body.accessontu-dark .course-content,
-body.accessontu-dark .secondary-navigation,
-body.accessontu-dark .tertiary-navigation,
-body.accessontu-dark .tab-content {
-    background-color: #15181b !important;
-    color: #ffffff !important;
-}
-
-body.accessontu-dark .card,
-body.accessontu-dark .card-body,
-body.accessontu-dark .card-header,
-body.accessontu-dark .course-section,
-body.accessontu-dark .generalbox,
-body.accessontu-dark .block,
-body.accessontu-dark .block .card,
-body.accessontu-dark .activity-item,
-body.accessontu-dark .list-group-item {
-    background-color: #22272b !important;
-    color: #ffffff !important;
-    border-color: #444b52 !important;
-    box-shadow: none !important;
-}
-
-body.accessontu-dark header,
-body.accessontu-dark .navbar,
-body.accessontu-dark #page-header,
-body.accessontu-dark .header {
-    background-color: #398443 !important;
-    color: #ffffff !important;
-}
-
-body.accessontu-dark .nav-tabs,
-body.accessontu-dark .nav-tabs .nav-link,
-body.accessontu-dark .secondary-navigation .nav-link {
-    background-color: #22272b !important;
-    color: #ffffff !important;
-    border-color: #444b52 !important;
-}
-
-body.accessontu-dark h1,
-body.accessontu-dark h2,
-body.accessontu-dark h3,
-body.accessontu-dark h4,
-body.accessontu-dark h5,
-body.accessontu-dark h6,
-body.accessontu-dark p,
-body.accessontu-dark span,
-body.accessontu-dark li,
-body.accessontu-dark label,
-body.accessontu-dark td,
-body.accessontu-dark th,
-body.accessontu-dark div {
-    color: #ffffff;
-}
-
-body.accessontu-dark a {
-    color: #8ab4f8 !important;
-}
-
-body.accessontu-dark a:hover {
-    color: #c2d9ff !important;
-}
-
-body.accessontu-dark input,
-body.accessontu-dark select,
-body.accessontu-dark textarea {
-    background-color: #30363b !important;
-    color: #ffffff !important;
-    border: 1px solid #666666 !important;
-}
-
-body.accessontu-dark button,
-body.accessontu-dark .btn {
-    background-color: #30363b;
-    color: #ffffff !important;
-    border-color: #666666 !important;
-}
-
-/* ============================================================
-   ТЕМА ВИСОКОЇ КОНТРАСТНОСТІ (сторінка)
-   ============================================================ */
-body.accessontu-contrast {
-    background-color: #000000 !important;
-    color: #ffffff !important;
-}
-
-body.accessontu-contrast #page-wrapper,
-body.accessontu-contrast #page,
-body.accessontu-contrast #page-content,
-body.accessontu-contrast #region-main,
-body.accessontu-contrast #region-main-box,
-body.accessontu-contrast #topofscroll,
-body.accessontu-contrast .main-inner,
-body.accessontu-contrast .container-fluid,
-body.accessontu-contrast .drawer-content,
-body.accessontu-contrast .content {
-    background-color: #000000 !important;
-    color: #ffffff !important;
-}
-
-body.accessontu-contrast .card,
-body.accessontu-contrast .card-body,
-body.accessontu-contrast .card-header,
-body.accessontu-contrast .block,
-body.accessontu-contrast .course-section,
-body.accessontu-contrast .generalbox,
-body.accessontu-contrast .activity-item,
-body.accessontu-contrast .list-group-item {
-    background-color: #000000 !important;
-    color: #ffffff !important;
-    border: 2px solid #ffff00 !important;
-    box-shadow: none !important;
-}
-
-body.accessontu-contrast header,
-body.accessontu-contrast .navbar,
-body.accessontu-contrast #page-header {
-    background-color: #000000 !important;
-    color: #ffff00 !important;
-    border-bottom: 2px solid #ffff00 !important;
-}
-
-body.accessontu-contrast h1,
-body.accessontu-contrast h2,
-body.accessontu-contrast h3,
-body.accessontu-contrast h4,
-body.accessontu-contrast h5,
-body.accessontu-contrast h6 {
-    color: #ffff00 !important;
-    font-weight: bold !important;
-}
-
-body.accessontu-contrast p,
-body.accessontu-contrast span,
-body.accessontu-contrast li,
-body.accessontu-contrast label,
-body.accessontu-contrast td,
-body.accessontu-contrast th,
-body.accessontu-contrast div {
-    color: #ffffff !important;
-}
-
-body.accessontu-contrast a {
-    color: #00ffff !important;
-    text-decoration: underline !important;
-    font-weight: bold !important;
-}
-
-body.accessontu-contrast a:hover,
-body.accessontu-contrast a:focus {
-    color: #ffff00 !important;
-    outline: 2px solid #ffff00 !important;
-    outline-offset: 2px;
-}
-
-body.accessontu-contrast .nav-tabs,
-body.accessontu-contrast .nav-link,
-body.accessontu-contrast .secondary-navigation {
-    background-color: #000000 !important;
-    color: #ffffff !important;
-    border-color: #ffff00 !important;
-}
-
-body.accessontu-contrast input,
-body.accessontu-contrast select,
-body.accessontu-contrast textarea {
-    background-color: #000000 !important;
-    color: #ffffff !important;
-    border: 2px solid #ffff00 !important;
-}
-
-body.accessontu-contrast button,
-body.accessontu-contrast .btn {
-    background-color: #000000 !important;
-    color: #ffff00 !important;
-    border: 2px solid #ffff00 !important;
-    font-weight: bold !important;
-}
-
-body.accessontu-contrast button:hover,
-body.accessontu-contrast .btn:hover {
-    background-color: #ffff00 !important;
-    color: #000000 !important;
-}
-
-/* Випадні списки: чорний текст на жовтому тлі */
-body.accessontu-contrast option,
-body.accessontu-contrast optgroup {
-    background-color: #ffff00 !important;
-    color: #000000 !important;
-}
-
-body.accessontu-contrast ::selection {
-    background-color: #ffff00 !important;
-    color: #000000 !important;
-}
-
-body.accessontu-contrast table,
-body.accessontu-contrast td,
-body.accessontu-contrast th {
-    border-color: #ffff00 !important;
-}
-
-body.accessontu-contrast *:focus-visible {
-    outline: 3px solid #ffff00 !important;
-    outline-offset: 3px !important;
-}
-
-/* ============================================================
-   MOREMENU фікс
-   ============================================================ */
-
-/* Світла тема */
-body:not(.accessontu-dark):not(.accessontu-contrast) .moremenu.navigation,
-body:not(.accessontu-dark):not(.accessontu-contrast) .moremenu.navigation .nav-tabs {
-    background-color: #ffffff !important;
-    color: #222222 !important;
-    border-color: #dddddd !important;
-}
-
-body:not(.accessontu-dark):not(.accessontu-contrast) .moremenu.navigation .nav-link {
-    background-color: transparent !important;
-    color: #222222 !important;
-    border-color: transparent !important;
-}
-
-body:not(.accessontu-dark):not(.accessontu-contrast) .moremenu.navigation .nav-link.active {
-    background-color: #ffffff !important;
-    color: #2457a7 !important;
-    border-color: #2457a7 !important;
-}
-
-/* Темна тема */
-body.accessontu-dark .moremenu.navigation,
-body.accessontu-dark .moremenu.navigation .nav-tabs,
-body.accessontu-dark .moremenu.navigation .nav-link,
-body.accessontu-dark .moremenu.navigation .nav-link.active {
-    background-color: #22272b !important;
-    color: #ffffff !important;
-    border-color: #444b52 !important;
-}
-
-/* Висока контрастність */
-body.accessontu-contrast .moremenu.navigation,
-body.accessontu-contrast .moremenu.navigation .nav-tabs,
-body.accessontu-contrast .moremenu.navigation .nav-link,
-body.accessontu-contrast .moremenu.navigation .nav-link.active {
-    background-color: #000000 !important;
-    color: #00ffff !important;
-    border-color: #ffff00 !important;
-}
-
-body.accessontu-contrast .moremenu.navigation .nav-link.active {
-    color: #ffff00 !important;
-    border-bottom: 3px solid #ffff00 !important;
-}
-
-/* Стани наведення та фокусу */
-body.accessontu-dark .moremenu.navigation .nav-link:hover,
-body.accessontu-dark .moremenu.navigation .nav-link:focus {
-    background-color: #30363b !important;
-    color: #ffffff !important;
-}
-
-body.accessontu-contrast .moremenu.navigation .nav-link:hover,
-body.accessontu-contrast .moremenu.navigation .nav-link:focus {
-    background-color: #ffff00 !important;
-    color: #000000 !important;
-}
-
-body:not(.accessontu-dark):not(.accessontu-contrast) .moremenu.navigation .nav-link:hover,
-body:not(.accessontu-dark):not(.accessontu-contrast) .moremenu.navigation .nav-link:focus {
-    background-color: #eeeeee !important;
-    color: #163d78 !important;
-}
-
-/* ============================================================
-   ПАНЕЛЬ ДОСТУПНОСТІ — розміщена в кінці, щоб мати перевагу
-   над темами сторінки
-   ============================================================ */
-
-/* Кнопка відкриття */
-.accessontu-open {
-    position: fixed;
-    right: var(--ao-s4);
-    bottom: var(--ao-s4);
-    z-index: 10000;
-    padding: var(--ao-s3) var(--ao-s4);
-    border: var(--ao-bw) solid var(--ao-open-line) !important;
-    border-radius: var(--ao-s2);
-    background-color: var(--ao-open-bg) !important;
-    color: var(--ao-open-fg) !important;
-    font-family: var(--ao-font) !important;
-    font-size: var(--ao-fs) !important;
-    font-weight: 700;
-    line-height: 1;
-    cursor: pointer;
-    transition: transform 0.15s ease;
-}
-
-.accessontu-open:hover {
-    transform: translateY(-2px);
-}
-
-/* Панель */
-.accessontu-panel {
-    position: fixed;
-    right: var(--ao-s4);
-    bottom: 89px; /* 21 + 68: проміжок над кнопкою */
-    z-index: 10001;
-    box-sizing: border-box !important;
-    width: 377px !important; /* число Фібоначчі */
-    min-width: 0 !important;
-    max-width: calc(100vw - 42px) !important;
-    max-height: calc(100vh - 110px);
-    overflow-y: auto;
-    padding: var(--ao-s4);
-    border: 1px solid var(--ao-line);
-    border-radius: var(--ao-s3);
-    background: var(--ao-bg);
-    color: var(--ao-fg);
-    box-shadow: 0 8px 34px rgba(0, 0, 0, 0.16);
-    font-family: var(--ao-font) !important;
-    font-size: var(--ao-fs) !important;
-    line-height: var(--ao-lh) !important;
-    letter-spacing: normal !important;
-}
-
-.accessontu-panel *,
-.accessontu-panel *::before,
-.accessontu-panel *::after {
-    box-sizing: border-box !important;
-}
-
-.accessontu-panel[hidden] {
-    display: none !important;
-}
-
-/* Шапка */
-.accessontu-panel__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--ao-s3);
-}
-
-.accessontu-panel__header h3 {
-    margin: 0 !important;
-    color: var(--ao-head);
-    font-size: var(--ao-fs-title) !important;
-    font-weight: 700 !important;
-    line-height: 1.2 !important;
-}
-
-.accessontu-panel__header button {
-    flex-shrink: 0 !important;
-    width: var(--ao-h) !important;
-    min-width: var(--ao-h) !important;
-    height: var(--ao-h) !important;
-    padding: 0 !important;
-    border: none !important;
-    border-radius: var(--ao-s2);
-    background: transparent !important;
-    font-size: 26px !important;
-    line-height: 1 !important;
-    cursor: pointer;
-}
-
-/* Секції */
-/* Кожна секція відділена лінією */
-.accessontu-panel__section {
-    margin: 0;
-    padding: var(--ao-s4) 0;
-    border-top: var(--ao-bw) solid var(--ao-line);
-}
-
-/* Вкладені секції (Голос, Швидкість) — без власних ліній */
-.accessontu-panel__section .accessontu-panel__section {
-    padding: var(--ao-s3) 0 0;
-    border-top: 0;
-}
-
-.accessontu-panel__section label,
-.accessontu-panel__section .accessontu-label {
-    display: block;
-    margin-bottom: var(--ao-s2);
-    color: var(--ao-head);
-    font-weight: 700;
-}
-
-/* Кнопки, списки, поля */
-.accessontu-panel button,
-.accessontu-panel select {
-    font-family: var(--ao-font) !important;
-    font-size: var(--ao-fs) !important;
-    line-height: 1.2 !important;
-    letter-spacing: normal !important;
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-}
-
-.accessontu-panel select {
-    width: 100% !important;
-    height: var(--ao-h) !important;
-    min-height: var(--ao-h) !important;
-    padding: 0 var(--ao-s3);
-    border: var(--ao-bw) solid var(--ao-line);
-    border-radius: var(--ao-s2);
-    background-color: var(--ao-select-bg);
-    color: var(--ao-select-fg);
-}
-
-.accessontu-panel select option {
-    background-color: var(--ao-select-bg);
-    color: var(--ao-select-fg);
-}
-
-.accessontu-controls {
-    display: flex;
-    align-items: center;
-    gap: var(--ao-s3);
-}
-
-.accessontu-controls button {
-    flex-shrink: 0 !important;
-    width: var(--ao-w) !important; /* 44 × φ */
-    min-width: var(--ao-w) !important;
-    height: var(--ao-h) !important;
-    min-height: var(--ao-h) !important;
-    padding: 0 !important;
-    border: var(--ao-bw) solid var(--ao-line);
-    border-radius: var(--ao-s2);
-    background-color: var(--ao-btn);
-    color: var(--ao-btn-fg);
-}
-
-.accessontu-controls span {
-    min-width: 55px;
-    font-weight: 700;
-    text-align: center;
-}
-
-#accessontu-reset {
-    width: 100%;
-    height: var(--ao-h) !important;
-    min-height: var(--ao-h) !important;
-    margin-top: 0;
-    padding: 0 var(--ao-s3);
-    border: var(--ao-bw) solid var(--ao-line);
-    border-radius: var(--ao-s2);
-    background-color: transparent;
-    color: var(--ao-btn-fg);
-}
-
-.accessontu-panel input[type="range"] {
-    flex: 1 1 auto;
-    min-width: 0;
-    width: 100%;
-    accent-color: var(--ao-accent);
-    cursor: pointer;
-}
-
-/* Наведення і фокус */
-.accessontu-panel button:hover,
-.accessontu-panel select:hover {
-    background-color: var(--ao-btn-hover);
-    color: var(--ao-btn-hover-fg);
-}
-
-.accessontu-panel :focus-visible,
-.accessontu-open:focus-visible {
-    outline: 3px solid var(--ao-accent);
-    outline-offset: 2px;
-}
-
-/* Теми: перебиваємо загальні правила сторінки */
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel,
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel * {
-    color: var(--ao-fg) !important;
-}
-
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel {
-    background-color: var(--ao-bg) !important;
-    border: var(--ao-bw) solid var(--ao-line) !important;
-}
-
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel h3,
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel label,
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel .accessontu-label {
-    color: var(--ao-head) !important;
-}
-
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel button,
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel select {
-    background-color: var(--ao-btn) !important;
-    color: var(--ao-btn-fg) !important;
-    border: var(--ao-bw) solid var(--ao-line) !important;
-}
-
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel select,
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel select option {
-    background-color: var(--ao-select-bg) !important;
-    color: var(--ao-select-fg) !important;
-}
-
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel__header button {
-    border: none !important;
-    background: transparent !important;
-}
-
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel button:hover,
-body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel select:hover {
-    background-color: var(--ao-btn-hover) !important;
-    color: var(--ao-btn-hover-fg) !important;
-}
-
-/* ============================================================
-   ПРАПОРЦІ ТА ДОПОМОГА ПІД ЧАС ЧИТАННЯ
-   ============================================================ */
-.accessontu-panel .accessontu-check {
-    display: flex;
-    align-items: center;
-    gap: var(--ao-s3);
-    min-height: var(--ao-h);
-    margin: 0;
-    font-weight: 400;
-    cursor: pointer;
-}
-
-.accessontu-panel .accessontu-check input {
-    flex: 0 0 var(--ao-s4);
-    width: var(--ao-s4);
-    height: var(--ao-s4);
-    margin: 0;
-    accent-color: var(--ao-accent);
-    cursor: pointer;
-}
-
-.accessontu-status {
-    margin: var(--ao-s3) 0 0 !important;
-    font-size: var(--ao-fs) !important;
-}
-
-.accessontu-status:empty {
-    display: none;
+/* Вузька колонка (~72 символи) */
+body.accessontu-narrow #region-main,
+body.accessontu-narrow main {
+    max-width: 72ch;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Без анімацій */
+body.accessontu-reduce-motion *,
+body.accessontu-reduce-motion *::before,
+body.accessontu-reduce-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
 }
 
 /* Лінійка читання: світла смуга, решта екрана затемнена */
@@ -711,37 +112,6 @@ body:is(.accessontu-dark, .accessontu-contrast) .accessontu-panel select:hover {
     display: none;
 }
 
-/* Вузька колонка (~72 символи) — вибір селекторів під Moodle */
-body.accessontu-narrow #region-main,
-body.accessontu-narrow main {
-    max-width: 72ch;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Без анімацій */
-body.accessontu-reduce-motion *,
-body.accessontu-reduce-motion *::before,
-body.accessontu-reduce-motion *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-}
-
-/* Абзац, що озвучується зараз */
-.accessontu-reading,
-.accessontu-reading * {
-    background-color: var(--ao-read-bg) !important;
-    color: var(--ao-read-fg) !important;
-}
-
-.accessontu-reading {
-    outline: 3px solid var(--ao-accent);
-    outline-offset: 3px;
-    border-radius: var(--ao-s1);
-}
-
 /* Режим вибору місця, з якого читати */
 body.accessontu-picking,
 body.accessontu-picking * {
@@ -754,108 +124,546 @@ body.accessontu-picking * {
 }
 
 /* ============================================================
-   ОЗВУЧЕННЯ — кнопки за id з розмітки панелі.
-   Рядок керування: « ▶/❚❚ » ■ ; ▶ ширший за інші у 1.618 раза.
-   Id-селектори перебивають і .accessontu-controls button,
-   і правила тем для кнопок панелі.
+   КНОПКА ВІДКРИТТЯ ТА ПАНЕЛЬ
+   Вигляд кнопок і полів — від теми (.btn, .custom-select, .form-check).
+   Тут тільки позиціювання й розміри.
    ============================================================ */
-body #accessontu-speak-selected,
-body #accessontu-read-from,
-body #accessontu-prev,
-body #accessontu-speak,
-body #accessontu-next,
-body #accessontu-stop {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    height: var(--ao-h) !important;
-    min-height: var(--ao-h) !important;
-    padding: 0 var(--ao-s3) !important;
-    border: var(--ao-bw) solid var(--ao-line) !important;
-    border-radius: var(--ao-s2) !important;
-    background-color: var(--ao-btn) !important;
-    color: var(--ao-btn-fg) !important;
-    font-family: var(--ao-font) !important;
-    font-size: var(--ao-fs) !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-    text-align: center !important;
-    cursor: pointer;
+.accessontu-open {
+    position: fixed;
+    right: var(--ao-s4);
+    bottom: var(--ao-s4);
+    z-index: 10000;
+    min-height: var(--ao-h);
+    padding: var(--ao-s3) var(--ao-s4);
+    font-weight: 700;
 }
 
-/* Повноширинні кнопки з акцентною рамкою */
-body #accessontu-speak-selected,
-body #accessontu-read-from {
-    width: 100% !important;
-    margin: var(--ao-s3) 0 0 !important;
-    border-color: var(--ao-accent) !important;
-    color: var(--ao-accent) !important;
+.accessontu-panel {
+    position: fixed;
+    right: var(--ao-s4);
+    bottom: 89px; /* 21 + 68: проміжок над кнопкою */
+    z-index: 10001;
+    width: 377px; /* число Фібоначчі */
+    max-width: calc(100vw - 42px);
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    padding: var(--ao-s4);
+    border: 1px solid var(--ao-line);
+    border-radius: var(--ao-s3);
+    background: var(--ao-bg);
+    color: var(--ao-fg);
+    box-shadow: 0 8px 34px rgba(0, 0, 0, 0.35);
+    font-size: var(--ao-fs);
+    line-height: var(--ao-lh);
+    letter-spacing: normal;
 }
 
-body #accessontu-speak-selected {
-    margin-top: var(--ao-s4) !important;
+.accessontu-panel[hidden] {
+    display: none !important;
 }
 
-/* Режим вибору увімкнено */
-body #accessontu-read-from[aria-pressed="true"] {
-    background-color: var(--ao-accent) !important;
-    color: var(--ao-bg) !important;
+/* Панель не росте разом з «Розмір тексту»: елементи тримають 16px */
+.accessontu-panel .btn,
+.accessontu-panel .custom-select,
+.accessontu-panel .form-check-label {
+    font-size: var(--ao-fs);
+    letter-spacing: normal;
 }
 
-/* Рядок керування */
-#accessontu-speak-selected ~ .accessontu-controls {
+.accessontu-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--ao-s3);
+}
+
+.accessontu-panel__header h3 {
+    margin: 0;
+    font-size: var(--ao-fs-title);
+    line-height: 1.2;
+}
+
+.accessontu-panel__header .btn {
+    width: var(--ao-h);
+    height: var(--ao-h);
+    padding: 0;
+    font-size: 26px;
+    line-height: 1;
+}
+
+/* Секції відділені лінією; вкладені (Голос, Швидкість) — без власних */
+.accessontu-panel__section {
+    padding: var(--ao-s4) 0;
+    border-top: 1px solid var(--ao-line);
+}
+
+.accessontu-panel__section .accessontu-panel__section {
+    padding: var(--ao-s3) 0 0;
+    border-top: 0;
+}
+
+.accessontu-panel__section > label,
+.accessontu-label {
+    display: block;
+    margin-bottom: var(--ao-s2);
+    color: var(--ao-head);
+    font-weight: 700;
+}
+
+/* Поля й кнопки під палець */
+.accessontu-panel .custom-select {
+    width: 100%;
+    height: var(--ao-h);
+}
+
+.accessontu-panel .btn {
+    min-height: var(--ao-h);
+}
+
+.accessontu-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--ao-s3);
+}
+
+.accessontu-controls .btn {
+    flex: 0 0 var(--ao-w);
+    min-width: var(--ao-w);
+    padding: 0;
+}
+
+.accessontu-controls span {
+    min-width: 55px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.accessontu-panel .custom-range {
+    flex: 1 1 auto;
+    min-width: 0;
+    accent-color: var(--ao-accent);
+}
+
+/* Рядок керування озвученням: « ▶/❚❚ » ■ ; ▶ ширший у 1.618 раза */
+.accessontu-controls--media .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 var(--ao-s3);
+    font-size: 21px;
+    line-height: 1;
+}
+
+.accessontu-controls--media #accessontu-speak {
+    flex-grow: 1.618;
+}
+
+.accessontu-panel .btn-block {
     margin-top: var(--ao-s3);
 }
 
-body #accessontu-prev,
-body #accessontu-next,
-body #accessontu-stop {
-    flex: 1 1 0 !important;
-    width: auto !important;
-    min-width: 0 !important;
-    font-size: 21px !important;
+.accessontu-controls--media {
+    margin-top: var(--ao-s3);
 }
 
-/* ▶ / ❚❚ — головна дія */
-body #accessontu-speak {
-    flex: 1.618 1 0 !important;
-    width: auto !important;
-    min-width: 0 !important;
-    border-color: var(--ao-primary-bg) !important;
-    background-color: var(--ao-primary-bg) !important;
-    color: var(--ao-primary-fg) !important;
-    font-size: 21px !important;
+/* Режим вибору увімкнено */
+.accessontu-panel .btn[aria-pressed="true"] {
+    background-color: var(--ao-accent);
+    border-color: var(--ao-accent);
+    color: var(--ao-bg);
 }
 
-/* Наведення */
-body #accessontu-speak-selected:hover,
-body #accessontu-read-from:hover,
-body #accessontu-prev:hover,
-body #accessontu-next:hover,
-body #accessontu-stop:hover {
-    background-color: var(--ao-btn-hover) !important;
-    color: var(--ao-btn-hover-fg) !important;
+/* Прапорці */
+.accessontu-panel .form-check {
+    display: flex;
+    align-items: center;
+    min-height: var(--ao-h);
+    padding-left: 0;
 }
 
-body #accessontu-speak:hover {
-    border-color: var(--ao-primary-hover) !important;
-    background-color: var(--ao-primary-hover) !important;
-    color: var(--ao-primary-fg) !important;
+.accessontu-panel .form-check-input {
+    position: static;
+    flex: 0 0 var(--ao-s4);
+    width: var(--ao-s4);
+    height: var(--ao-s4);
+    margin: 0 var(--ao-s3) 0 0;
+    accent-color: var(--ao-accent);
 }
 
-body.accessontu-contrast #accessontu-speak:hover {
+.accessontu-panel .form-check-label {
+    margin: 0;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.accessontu-status {
+    margin: var(--ao-s3) 0 0;
+}
+
+.accessontu-status:empty {
+    display: none;
+}
+
+.accessontu-panel :focus-visible,
+.accessontu-open:focus-visible {
+    outline: 3px solid var(--ao-accent);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   ВИСОКА КОНТРАСТНІСТЬ
+   Єдиний режим, що перефарбовує сторінку. Палітра жовте/біле на
+   чорному — не бренд, а вимога доступності, тому тут вона своя.
+   !important потрібен: стилі теми скомпільовані з констант.
+   Панель — звичайний набір .card/.btn/.custom-select, окремих правил
+   для неї не потрібно.
+   ============================================================ */
+body.accessontu-contrast {
+    --ao-bg: #000000;
+    --ao-fg: #ffffff;
+    --ao-head: #ffff00;
+    --ao-line: #ffff00;
+    --ao-accent: #ffff00;
+    --ao-read-bg: #ffff00;
+    --ao-read-fg: #000000;
+    --ao-dim: rgba(0, 0, 0, 0.75);
+
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* Поверхні */
+body.accessontu-contrast :is(
+    #page-wrapper, #page, #page-content, #region-main, #region-main-box,
+    .main-inner, .drawer, .drawer-content, .content,
+    #header, .header-main, #page-header, .navbar, #footer, #footer .footer-main,
+    .card, .card-header, .card-body, .block, .course-section, .generalbox,
+    .activity-item, .list-group-item, .dropdown-menu, .modal-content,
+    .popover, .bg-white, .bg-light, .nav-tabs, .moremenu, .secondary-navigation
+) {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffff00 !important;
+    box-shadow: none !important;
+}
+
+body.accessontu-contrast :is(.card, .block, .generalbox, .activity-item,
+    .list-group-item, .dropdown-menu, .modal-content, .accessontu-panel) {
+    border: 2px solid #ffff00 !important;
+}
+
+body.accessontu-contrast :is(#header, .header-main, #page-header, .navbar) {
+    border-bottom: 2px solid #ffff00 !important;
+}
+
+/* Текст (посилання та їхній вміст не чіпаємо) */
+body.accessontu-contrast :where(p, li, td, th, label, span, small, dd, dt, legend):not(a *) {
+    color: #ffffff !important;
+}
+
+body.accessontu-contrast :is(h1, h2, h3, h4, h5, h6) {
+    color: #ffff00 !important;
+    font-weight: bold !important;
+}
+
+body.accessontu-contrast a {
+    color: #00ffff !important;
+    text-decoration: underline !important;
+    font-weight: bold !important;
+}
+
+body.accessontu-contrast a:hover,
+body.accessontu-contrast a:focus {
+    color: #ffff00 !important;
+}
+
+/* Навігація й вкладки */
+body.accessontu-contrast :is(.nav-link, .dropdown-item) {
+    background-color: #000000 !important;
+    color: #00ffff !important;
+    border-color: #ffff00 !important;
+}
+
+body.accessontu-contrast .nav-link.active {
+    color: #ffff00 !important;
+    border-bottom: 3px solid #ffff00 !important;
+}
+
+body.accessontu-contrast :is(.nav-link, .dropdown-item):is(:hover, :focus) {
+    background-color: #ffff00 !important;
     color: #000000 !important;
+}
+
+/* Поля */
+body.accessontu-contrast :is(input, select, textarea, .form-control, .custom-select) {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffff00 !important;
+}
+
+body.accessontu-contrast :is(option, optgroup) {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+}
+
+/* Кнопки: чорне з жовтим; головна дія та «натиснута» — навпаки */
+body.accessontu-contrast .btn {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+    font-weight: bold !important;
+}
+
+body.accessontu-contrast .btn:is(.btn-primary, [aria-pressed="true"]),
+body.accessontu-contrast .btn:hover,
+body.accessontu-contrast .btn:focus {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+}
+
+body.accessontu-contrast .btn-primary:hover {
+    background-color: #ffffff !important;
+}
+
+/* Таблиці, виділення, фокус */
+body.accessontu-contrast :is(table, td, th) {
+    border-color: #ffff00 !important;
+}
+
+body.accessontu-contrast ::selection {
+    background-color: #ffff00;
+    color: #000000;
+}
+
+body.accessontu-contrast *:focus-visible {
+    outline: 3px solid #ffff00 !important;
+    outline-offset: 3px !important;
+}
+
+/* ============================================================
+   АБЗАЦ, ЩО ОЗВУЧУЄТЬСЯ ЗАРАЗ
+   Має стояти ПІСЛЯ режиму контрасту: збільшена специфічність
+   (html body) і порядок дають перевагу над його правилами.
+   ============================================================ */
+html body .accessontu-reading,
+html body .accessontu-reading * {
+    background-color: var(--ao-read-bg) !important;
+    color: var(--ao-read-fg) !important;
+}
+
+.accessontu-reading {
+    outline: 3px solid var(--ao-accent);
+    outline-offset: 3px;
+    border-radius: var(--ao-s1);
 }
 
 /* Повага до налаштувань «зменшити анімацію» */
 @media (prefers-reduced-motion: reduce) {
     .accessontu-open,
-    .accessontu-panel button,
-    .accessontu-panel select {
+    .accessontu-panel .btn,
+    .accessontu-panel .custom-select {
         transition: none;
     }
+}
+#accessontu-panel {
+    position: fixed !important;
+    right: 21px !important;
+    bottom: 89px !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
 
-    .accessontu-open:hover {
-        transform: none;
-    }
+    width: 377px;
+    max-width: calc(100vw - 42px);
+    max-height: calc(100vh - 110px);
+
+    z-index: 10001 !important;
+}
+
+
+/* ============================================================
+   СВІТЛА ТЕМА accessONTU
+   Увімкнення: document.body.classList.add('accessontu-bright')
+   Значення select: bright
+   ============================================================ */
+
+body.accessontu-bright {
+    --ao-bg: #ffffff;
+    --ao-fg: #252a30;
+    --ao-head: #26384a;
+    --ao-line: #d8dee6;
+    --ao-accent: #245ea8;
+    --ao-read-bg: #fff2a8;
+    --ao-read-fg: #202020;
+    --ao-dim: rgba(30, 40, 50, 0.45);
+
+    background-color: #f5f7fa !important;
+    color: #252a30 !important;
+}
+
+/* Основні поверхні Moodle */
+body.accessontu-bright :is(
+    #page-wrapper, #page, #page-content, #region-main, #region-main-box,
+    .main-inner, .drawer, .drawer-content, .content,
+    #header, .header-main, #page-header, .navbar,
+    #footer, #footer .footer-main,
+    .card, .card-header, .card-body, .block, .course-section,
+    .generalbox, .activity-item, .list-group-item,
+    .dropdown-menu, .modal-content, .popover,
+    .bg-white, .bg-light, .nav-tabs, .moremenu,
+    .secondary-navigation
+) {
+    background-color: #ffffff !important;
+    color: #252a30 !important;
+    border-color: #d8dee6 !important;
+    box-shadow: none;
+}
+
+/* Фон сторінки та основного вмісту */
+body.accessontu-bright #page,
+body.accessontu-bright #page-wrapper,
+body.accessontu-bright #page-content {
+    background-color: #f5f7fa !important;
+}
+
+/* Заголовки та звичайний текст */
+body.accessontu-bright :is(
+    h1, h2, h3, h4, h5, h6,
+    p, li, td, th, label, span, small, dd, dt, legend
+):not(a *) {
+    color: #252a30;
+}
+
+body.accessontu-bright :is(h1, h2, h3, h4, h5, h6) {
+    color: #1d2b3a !important;
+}
+
+/* Посилання */
+body.accessontu-bright a {
+    color: #245ea8 !important;
+}
+
+body.accessontu-bright a:hover,
+body.accessontu-bright a:focus {
+    color: #173f75 !important;
+}
+
+/* Навігація та вкладки */
+body.accessontu-bright :is(.nav-link, .dropdown-item) {
+    background-color: #ffffff !important;
+    color: #245ea8 !important;
+    border-color: #d8dee6 !important;
+}
+
+body.accessontu-bright :is(.nav-link, .dropdown-item):is(:hover, :focus) {
+    background-color: #eaf1f9 !important;
+    color: #173f75 !important;
+}
+
+body.accessontu-bright .nav-link.active {
+    color: #173f75 !important;
+    border-bottom: 3px solid #245ea8 !important;
+}
+
+/* Поля введення та списки */
+body.accessontu-bright :is(
+    input, select, textarea, .form-control, .custom-select
+) {
+    background-color: #ffffff !important;
+    color: #252a30 !important;
+    border: 1px solid #b9c3cf !important;
+}
+
+body.accessontu-bright :is(input, select, textarea):focus {
+    border-color: #245ea8 !important;
+    box-shadow: 0 0 0 3px rgba(36, 94, 168, 0.18) !important;
+}
+
+body.accessontu-bright :is(option, optgroup) {
+    background-color: #ffffff !important;
+    color: #252a30 !important;
+}
+
+/* Кнопки */
+body.accessontu-bright .btn {
+    color: #245ea8;
+    border-color: #245ea8;
+}
+
+body.accessontu-bright .btn-primary {
+    background-color: #245ea8 !important;
+    color: #ffffff !important;
+    border-color: #245ea8 !important;
+}
+
+body.accessontu-bright .btn-primary:hover,
+body.accessontu-bright .btn-primary:focus {
+    background-color: #173f75 !important;
+    color: #ffffff !important;
+    border-color: #173f75 !important;
+}
+
+body.accessontu-bright .btn-secondary,
+body.accessontu-bright .btn-outline-secondary {
+    background-color: #ffffff !important;
+    color: #344256 !important;
+    border-color: #b9c3cf !important;
+}
+
+/* Таблиці та розділювачі */
+body.accessontu-bright table,
+body.accessontu-bright td,
+body.accessontu-bright th {
+    border-color: #d8dee6 !important;
+}
+
+body.accessontu-bright :is(
+    .table, .table th, .table td,
+    hr, .border, .border-top, .border-bottom
+) {
+    border-color: #d8dee6 !important;
+}
+
+/* Панель accessONTU */
+body.accessontu-bright .accessontu-panel {
+    background-color: #ffffff !important;
+    color: #252a30 !important;
+    border: 1px solid #d8dee6 !important;
+    box-shadow: 0 8px 30px rgba(25, 40, 60, 0.18) !important;
+}
+
+body.accessontu-bright .accessontu-panel__section {
+    border-color: #d8dee6 !important;
+}
+
+body.accessontu-bright .accessontu-panel__section > label,
+body.accessontu-bright .accessontu-label {
+    color: #26384a !important;
+}
+
+body.accessontu-bright .accessontu-panel .form-check-label,
+body.accessontu-bright .accessontu-panel .accessontu-controls span,
+body.accessontu-bright .accessontu-status {
+    color: #252a30 !important;
+}
+
+/* Виділення тексту та клавіатурний фокус */
+body.accessontu-bright ::selection {
+    background-color: #c9def7;
+    color: #172b45;
+}
+
+body.accessontu-bright *:focus-visible {
+    outline: 3px solid #245ea8 !important;
+    outline-offset: 2px !important;
+}
+
+/* Підсвічування абзацу під час озвучення */
+html body.accessontu-bright .accessontu-reading,
+html body.accessontu-bright .accessontu-reading * {
+    background-color: var(--ao-read-bg) !important;
+    color: var(--ao-read-fg) !important;
+}
+
+html body.accessontu-bright .accessontu-reading {
+    outline: 3px solid #d2a900 !important;
 }

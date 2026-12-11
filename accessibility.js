@@ -64,7 +64,7 @@ function initAccessibilityPanel() {
     };
 
     const FONTS = ['default', 'dyslexic', 'legible'];
-    const THEMES = ['light', 'dark', 'contrast'];
+const THEMES = ['light', 'dark', 'contrast', 'bright'];
 
     // Готові набори налаштувань.
     const PRESETS = {
@@ -150,9 +150,7 @@ function initAccessibilityPanel() {
     // Кеш застосовується одразу, щоб сторінка не блимала стандартним виглядом.
     let state = sanitize(readCache());
 
-    /* ============================================================
-       Лінійка читання
-       ============================================================ */
+    /* Лінійка читання*/
 
     const ruler = document.createElement('div');
     ruler.className = 'accessontu-ruler';
@@ -204,15 +202,20 @@ function initAccessibilityPanel() {
         body.toggle('accessontu-legible', state.font === 'legible');
 
         // Тема.
-        body.remove('accessontu-dark', 'accessontu-contrast');
+body.remove(
+    'accessontu-dark',
+    'accessontu-contrast',
+    'accessontu-bright'
+);
 
-        if (state.theme === 'dark') {
-            body.add('accessontu-dark');
-        }
-
-        if (state.theme === 'contrast') {
-            body.add('accessontu-contrast');
-        }
+// Застосовуємо вибрану тему.
+if (state.theme === 'dark') {
+    body.add('accessontu-dark');
+} else if (state.theme === 'contrast') {
+    body.add('accessontu-contrast');
+} else if (state.theme === 'bright') {
+    body.add('accessontu-bright');
+}
 
         // Розмір тексту та інтервали.
         const rootStyle = document.documentElement.style;

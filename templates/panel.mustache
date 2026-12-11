@@ -1,12 +1,12 @@
-<div id="accessontu-panel" class="accessontu-panel" role="dialog" aria-label="Налаштування доступності" hidden>
+<div id="accessontu-panel" class="accessontu-panel card" role="dialog" aria-label="Налаштування доступності" hidden>
     <div class="accessontu-panel__header">
         <h3>Налаштування доступності</h3>
-        <button type="button" id="accessontu-close" aria-label="Закрити">×</button>
+        <button type="button" id="accessontu-close" class="btn btn-icon" aria-label="Закрити">×</button>
     </div>
 
     <div class="accessontu-panel__section">
         <label for="accessontu-preset">Готовий набір</label>
-        <select id="accessontu-preset">
+        <select class="custom-select" id="accessontu-preset">
             <option value="">Власні налаштування</option>
             <option value="lowvision">Слабкий зір</option>
             <option value="dyslexia">Дислексія</option>
@@ -16,7 +16,7 @@
 
     <div class="accessontu-panel__section">
         <label for="accessontu-font">Шрифт</label>
-        <select id="accessontu-font">
+        <select class="custom-select" id="accessontu-font">
             <option value="default">Стандартний</option>
             <option value="dyslexic">Шрифт для людей з дислексією</option>
             <option value="legible">Чіткий шрифт (для слабозорих)</option>
@@ -26,17 +26,17 @@
     <div class="accessontu-panel__section">
         <div class="accessontu-label" id="accessontu-size-label">Розмір тексту</div>
         <div class="accessontu-controls" role="group" aria-labelledby="accessontu-size-label">
-            <button type="button" id="accessontu-decrease" aria-label="Зменшити розмір тексту">−</button>
+            <button type="button" id="accessontu-decrease" class="btn btn-secondary" aria-label="Зменшити розмір тексту">−</button>
             <span id="accessontu-size-value" aria-live="polite">100%</span>
-            <button type="button" id="accessontu-increase" aria-label="Збільшити розмір тексту">+</button>
+            <button type="button" id="accessontu-increase" class="btn btn-secondary" aria-label="Збільшити розмір тексту">+</button>
         </div>
     </div>
 
     <div class="accessontu-panel__section">
         <label for="accessontu-theme">Тема оформлення</label>
-        <select id="accessontu-theme">
-            <option value="light">Світла</option>
-            <option value="dark">Темна</option>
+        <select class="custom-select" id="accessontu-theme">
+            <option value="light">Стандартна</option>
+            <option value="bright">Світла тема</option>
             <option value="contrast">Висока контрастність</option>
         </select>
     </div>
@@ -44,7 +44,7 @@
     <div class="accessontu-panel__section">
         <label for="accessontu-line-spacing">Міжрядковий інтервал</label>
         <div class="accessontu-controls">
-            <input type="range" id="accessontu-line-spacing"
+            <input type="range" class="custom-range" id="accessontu-line-spacing"
                    min="1" max="2.5" step="0.1" value="1.5">
             <span id="accessontu-line-value">1.5</span>
         </div>
@@ -53,7 +53,7 @@
     <div class="accessontu-panel__section">
         <label for="accessontu-letter-spacing">Відстань між літерами</label>
         <div class="accessontu-controls">
-            <input type="range" id="accessontu-letter-spacing"
+            <input type="range" class="custom-range" id="accessontu-letter-spacing"
                    min="0" max="5" step="0.5" value="0">
             <span id="accessontu-letter-value">0 px</span>
         </div>
@@ -62,20 +62,23 @@
     <div class="accessontu-panel__section">
         <div class="accessontu-label">Допомога під час читання</div>
 
-        <label class="accessontu-check" for="accessontu-ruler">
-            <input type="checkbox" id="accessontu-ruler">
-            Лінійка читання
-        </label>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="accessontu-ruler">
+            <label class="form-check-label" for="accessontu-ruler">
+            Лінійка читання</label>
+        </div>
 
-        <label class="accessontu-check" for="accessontu-narrow">
-            <input type="checkbox" id="accessontu-narrow">
-            Вузька колонка тексту
-        </label>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="accessontu-narrow">
+            <label class="form-check-label" for="accessontu-narrow">
+            Вузька колонка тексту</label>
+        </div>
 
-        <label class="accessontu-check" for="accessontu-motion">
-            <input type="checkbox" id="accessontu-motion">
-            Вимкнути анімації
-        </label>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="accessontu-motion">
+            <label class="form-check-label" for="accessontu-motion">
+            Вимкнути анімації</label>
+        </div>
     </div>
 
     <div class="accessontu-panel__section" id="accessontu-speech-section">
@@ -83,7 +86,7 @@
 
         <div class="accessontu-panel__section">
             <label for="accessontu-voice">Голос</label>
-            <select id="accessontu-voice">
+            <select class="custom-select" id="accessontu-voice">
                 <option value="">Автоматично (за мовою тексту)</option>
             </select>
         </div>
@@ -91,41 +94,41 @@
         <div class="accessontu-panel__section">
             <label for="accessontu-speed">Швидкість читання</label>
             <div class="accessontu-controls">
-                <input type="range" id="accessontu-speed"
+                <input type="range" class="custom-range" id="accessontu-speed"
                        min="0.5" max="2" step="0.1" value="1">
                 <span id="accessontu-speed-value">1.0</span>
             </div>
         </div>
 
-        <button type="button" id="accessontu-speak-selected">
+        <button type="button" id="accessontu-speak-selected" class="btn btn-outline-primary btn-block">
             Озвучити виділений текст
         </button>
 
-        <button type="button" id="accessontu-read-from" aria-pressed="false">
+        <button type="button" id="accessontu-read-from" class="btn btn-outline-primary btn-block" aria-pressed="false">
             Читати з обраного місця
         </button>
 
-        <div class="accessontu-controls" role="group" aria-label="Керування озвученням">
-            <button type="button" id="accessontu-prev"
+        <div class="accessontu-controls accessontu-controls--media" role="group" aria-label="Керування озвученням">
+            <button type="button" id="accessontu-prev" class="btn btn-secondary"
                     aria-label="Попередній абзац" title="Попередній абзац">«</button>
 
-            <button type="button" id="accessontu-speak"
+            <button type="button" id="accessontu-speak" class="btn btn-primary"
                     aria-label="Почати озвучення" title="Почати озвучення">&#9654;&#xFE0E;</button>
 
-            <button type="button" id="accessontu-next"
+            <button type="button" id="accessontu-next" class="btn btn-secondary"
                     aria-label="Наступний абзац" title="Наступний абзац">»</button>
 
-            <button type="button" id="accessontu-stop"
+            <button type="button" id="accessontu-stop" class="btn btn-secondary"
                     aria-label="Зупинити озвучення" title="Зупинити озвучення">&#9632;</button>
         </div>
 
         <p id="accessontu-status" class="accessontu-status" role="status" aria-live="polite"></p>
     </div>
 
-    <button type="button" id="accessontu-reset">Скинути налаштування</button>
+    <button type="button" id="accessontu-reset" class="btn btn-outline-secondary btn-block">Скинути налаштування</button>
 </div>
 
-<button type="button" id="accessontu-open" class="accessontu-open"
+<button type="button" id="accessontu-open" class="btn btn-primary accessontu-open"
         aria-controls="accessontu-panel" aria-expanded="false">
     Доступність
 </button>
